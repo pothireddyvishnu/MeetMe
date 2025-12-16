@@ -1,0 +1,137 @@
+.authContainer {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =============== LEFT SIDE =============== */
+.logoSide {
+    width: 50%;
+}
+
+.authLeft {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+}
+
+.authLeft img {
+    width: 100%;
+    max-width: 420px;
+    object-fit: contain;
+    border-radius: 20px;
+    border: none;
+}
+
+/* =============== RIGHT SIDE =============== */
+.authSide {
+    width: 50%;
+}
+
+.authRight {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 6rem;
+    height: 100vh;
+}
+
+.authForm {
+    width: 100%;
+    max-width: 480px;
+}
+
+.authForm form {
+    display: flex;
+    flex-direction: column;
+}
+
+.authAvatar {
+    --size: 96px;
+    width: var(--size);
+    height: var(--size);
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background: #eef2ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.authAvatar img {
+    width: calc(var(--size) - 6px);
+    height: calc(var(--size) - 6px);
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.authToggle {
+    display: flex;
+    background: #eef2ff;
+    border-radius: 12px;
+    padding: 6px;
+    gap: 6px;
+    margin-bottom: 2rem;
+}
+
+.authToggleBtn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.7rem 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #374151;
+    transition: all 200ms ease;
+}
+
+.authToggleBtn:hover {
+    background: rgba(79, 70, 229, 0.08);
+}
+
+.authToggleBtn.active {
+    background: #4f46e5;
+    color: white;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
+}
+
+.authTabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.authTabs button {
+    flex: 1;
+    padding: 0.7rem 0;
+    font-weight: 600;
+}
+
+.authSubmitBtn {
+    width: 100%;
+    padding: 0.95rem 0;
+    border-radius: 16px;
+    border: none;
+    background-color: #4f46e5;
+    color: #ffffff;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35),
+        0 0 0 6px rgba(79, 70, 229, 0.1);
+}
+
+.authSubmitBtn:hover {
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.4),
+        0 0 0 6px rgba(79, 70, 229, 0.14);
+}
+
+.authError {
+    color: #dc2626;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}

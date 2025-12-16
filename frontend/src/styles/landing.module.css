@@ -1,0 +1,195 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ========== LANDING PAGE ========== */
+.landingPageContainer {
+    width: 100vw;
+    height: 100dvh;
+    background: url("/public/background.png") no-repeat center center;
+    background-size: cover;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.landingPageContainer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 0;
+}
+
+.landingPageContainer > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.6rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+}
+
+.navlist {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.navlist span {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.navlist span:hover {
+    opacity: 1;
+}
+
+.navAction {
+    padding: 0.5rem 1.2rem;
+    border: 1px solid #ff9839;
+    border-radius: 20px;
+    color: #ff9839;
+}
+
+/* ========== HERO SECTION ========== */
+.landingMainContainer {
+    width: 100%;
+    margin: 0 auto;
+    padding-inline: clamp(1.5rem, 4vw, 4rem);
+    height: calc(100vh - 90px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.landingMainContainer > div:first-child {
+    max-width: 520px;
+    font-size: 2.1rem;
+}
+
+.landingMainContainer h1 {
+    line-height: 1.15;
+}
+
+.accent {
+    color: #ff9839;
+}
+
+.landingMainContainer p {
+    font-size: 1rem;
+    opacity: 0.85;
+    margin-top: 0.8rem;
+    line-height: 1.6;
+}
+
+/* ========== CTA BUTTONS ========== */
+.ctaGroup {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.primaryBtn {
+    background: #ff9839;
+    color: black;
+    padding: 0.9rem 1.6rem;
+    border-radius: 30px;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.secondaryBtn {
+    border: 1px solid white;
+    padding: 0.9rem 1.6rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.secondaryBtn a {
+    text-decoration: none;
+    color: white;
+}
+
+.primaryBtn:hover,
+.secondaryBtn:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+}
+
+.trustText {
+    margin-top: 1.2rem;
+    font-size: 0.85rem;
+    opacity: 0.65;
+}
+
+.valueLine {
+    font-size: 0.9rem;
+    margin-top: 0.4rem;
+    opacity: 0.7;
+}
+
+.landingMainContainer img {
+    height: 58vh;
+    opacity: 0.9;
+    transform: translateY(10px);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+    .landingMainContainer {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .ctaGroup {
+        justify-content: center;
+    }
+
+    .landingMainContainer img {
+        height: 45vh;
+        margin-top: 2rem;
+    }
+}
+
+.meetContainer {
+    display: flex;
+    padding-inline: 2;
+    height: 80vh;
+    gap: 10vw;
+    justify-content: center;
+}
+
+.leftPanel {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.rightPanel {
+    display: flex;
+    align-items: center;
+}
+
+.rightPanel > img {
+    width: 30vw;
+    height: auto;
+    border-radius: 20px;
+}

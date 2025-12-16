@@ -1,0 +1,217 @@
+/* ================= PREVIEW ================= */
+
+.previewRoot {
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #0b1d2a, #020617);
+}
+
+.previewCard {
+    width: 420px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    border-radius: 20px;
+}
+
+.previewVideo {
+    aspect-ratio: 16 / 9;
+    background: black;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.previewVideo video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.joinBtn {
+    height: 48px;
+    font-weight: 600;
+}
+
+/* ================= MEETING ================= */
+
+.meetingRoot {
+    height: 100dvh;
+    background: radial-gradient(circle at top, #0b1d2a, #020617);
+    position: relative;
+}
+
+.videoArea {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 20px;
+    height: 100dvh;
+    width: calc(100% - 320px);
+    transition: width 0.25s ease;
+}
+.videoArea.full {
+    width: 100%;
+}
+
+.remoteVideo {
+    background: black;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.remoteVideo video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.selfVideo {
+    position: fixed;
+    bottom: 90px;
+    left: 24px;
+    width: 200px;
+    height: 140px;
+    border-radius: 16px;
+    background: black;
+    object-fit: cover;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    z-index: 10;
+}
+
+/* ================= CHAT ================= */
+
+.chatPanel {
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100dvh;
+    width: 320px;
+    border-radius: 1.2rem;
+    background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+    will-change: transform;
+    contain: layout paint;
+}
+
+.chatPanel.open {
+    transform: translateX(0);
+}
+
+.chatMessages {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.chatInput {
+    display: flex;
+    gap: 8px;
+}
+
+/* ================= CONTROL BAR ================= */
+
+.controlsBar {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 14px;
+    padding: 14px 20px;
+    background: rgba(15, 23, 42, 0.75);
+    border-radius: 999px;
+}
+
+.controlBtn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.controlBtn svg {
+    font-size: 1.8rem;
+    color: white;
+}
+
+.controlBtn.active {
+    background: rgba(59, 130, 246, 0.9);
+}
+
+.controlBtn.off {
+    background: rgba(239, 68, 68, 0.85);
+}
+
+.endCall {
+    width: 64px;
+    height: 64px;
+    background: #ef4444 !important;
+}
+
+.controlBtn.screenBtn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px dashed rgba(255, 255, 255, 0.35);
+}
+
+.controlBtn.screenBtn:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.controlBtn.screenActive {
+    background: rgba(34, 197, 94, 0.9);
+    border: none;
+
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25),
+        0 12px 30px rgba(34, 197, 94, 0.45);
+}
+
+.controlBtn.screenActive svg {
+    font-size: 1.9rem;
+}
+
+@keyframes screenGlow {
+    0% {
+        box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(34, 197, 94, 0.15);
+    }
+    100% {
+        box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25);
+    }
+}
+
+.controlBtn.screenActive {
+    animation: screenGlow 2.2s ease-in-out infinite;
+}
+
+.controlBtn.chatActive {
+    background: rgba(168, 85, 247, 0.9);
+    box-shadow: 0 0 0 6px rgba(168, 85, 247, 0.25);
+}
+
+.controlBtn.chatBtn {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.controlBtn.chatBtn:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.controlBtn.chatActive svg {
+    font-size: 1.9rem;
+}
