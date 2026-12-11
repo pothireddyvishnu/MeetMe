@@ -1,5 +1,56 @@
+:root {
+  color-scheme: light;
+  --canvas: #faf8ff;
+  --surface: #fff;
+  --ink: #211b36;
+  --muted: #625b73;
+  --accent: #5639bf;
+  --primary: #5639bf;
+  --primary-hover: #4229a1;
+  --on-primary: #fff;
+  --accent-soft: #f1ebff;
+  --hover: #f3edff;
+  --line: #e7e0f2;
+  --field-line: #d8d0e6;
+  --error-bg: #fff0f3;
+  --error: #a12543;
+  --success-bg: #e9f7ee;
+  --success: #205e3e;
+  --shadow: #33215718;
+  --art-frame: #faf6ff;
+  --art-edge: #dfd0ff;
+  --art-glow: #fff9;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #14111d;
+  --surface: #201a2d;
+  --ink: #f5efff;
+  --muted: #c5bad5;
+  --accent: #c9b5ff;
+  --primary: #a88af8;
+  --primary-hover: #bda7ff;
+  --on-primary: #1b1033;
+  --accent-soft: #2d2242;
+  --hover: #392c50;
+  --line: #453754;
+  --field-line: #6b5a80;
+  --error-bg: #422436;
+  --error: #ffb4c6;
+  --success-bg: #1e372b;
+  --success: #a9e5c0;
+  --shadow: #0005;
+  --art-frame: #d6cbe7;
+  --art-edge: #3f2d5e;
+  --art-glow: #bda7ff28;
+  --art-image-filter: brightness(0.9);
+}
+
 body {
   margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
@@ -10,4 +61,19 @@ body {
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+.brand-mark {
+  display: block;
+  flex: none;
+}
+
+.notFound {
+  padding: clamp(32px, 8vw, 96px) 20px;
+  text-align: center;
+  color: var(--ink);
+}
+
+.notFound a {
+  color: var(--accent);
 }

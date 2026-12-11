@@ -1,67 +1,65 @@
+import { useContext, useState } from "react";
 import React from "react";
-import styles from "../styles/landing.module.css";
 import { Link, useNavigate } from "react-router-dom";
+import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
+import AccountHeader from "../components/AccountHeader";
+import { AuthContext } from "../contexts/AuthContext";
+import { newMeetingPath } from "../utils/meetingRoutes";
+import styles from "../styles/landing.module.css";
 
 export default function LandingPage() {
-    const router = useNavigate();
+    const navigate = useNavigate();
+    const { user, sessionStatus } = useContext(AuthContext);
+    const isSignedIn = Boolean(user);
+    const [creating, setCreating] = useState(false);
+    const [error, setError] = useState("");
 
-    const generateRandomRoom = () => {
-        return Math.random().toString(36).substring(2, 10);
-    };
+    async function joinAsGuest() {
+        setError("");
+        setCreating(true);
+        try {
+            navigate(await newMeetingPath());
+        } catch (requestError) {
+            setError(requestError.status ? requestError.message : "Could not start the meeting. Please try again.");
+            setCreating(false);
+        }
+    }
+    const creatingDisabled = creating || sessionStatus === "loading";
 
     return (
-        <div className={styles.landingPageContainer}>
-            <nav className={styles.navbar}>
-                <h2 className={styles.logo}>MeetMe</h2>
+        <div className={styles.page}>
+            <AccountHeader isSignedIn={isSignedIn} onJoinAsGuest={joinAsGuest} creatingDisabled={creatingDisabled} />
 
-                <div className={styles.navlist}>
-                    <span
-                        className={styles.navAction}
-                        onClick={() => router(`/${generateRandomRoom()}`)}
-                    >
-                        Join as Guest
-                    </span>
-                    <span onClick={() => router("/auth")}>Register</span>
-                    <span onClick={() => router("/auth")}>Login</span>
-                </div>
-            </nav>
-
-            <div className={styles.landingMainContainer}>
-                <div>
-                    <h1>
-                        Meet anyone,
-                        <br />
-                        <span className={styles.accent}>instantly.</span>
+            <main className={styles.hero}>
+                <section className={styles.intro} aria-labelledby="landing-heading">
+                    <h1 id="landing-heading">
+                        Meet anyone, <span>instantly.</span>
                     </h1>
-
-                    <p>One link. One click. Face-to-face.</p>
-
-                    <div className={styles.ctaGroup}>
-                        <div
-                            className={styles.primaryBtn}
-                            onClick={() => router(`/${generateRandomRoom()}`)}
-                        >
+                    <p>
+                        Start a video call, share the room link, and meet face to face in your browser.
+                    </p>
+                    <div className={styles.actions}>
+                        <Link to={isSignedIn ? "/home" : "/auth"} className={styles.primary}>
+                            {isSignedIn ? "Go to Home" : "Get Started"} <ArrowForwardRounded />
+                        </Link>
+                        <button type="button" onClick={joinAsGuest} className={styles.secondary} disabled={creatingDisabled}>
                             Join as Guest
-                        </div>
-                        <div className={styles.secondaryBtn}>
-                            <Link to="/auth">Get Started</Link>
-                        </div>
+                        </button>
                     </div>
+                    {error && <p role="alert">{error}</p>}
+                </section>
 
-                    <p className={styles.trustText}>
-                        Peer-to-peer • No video stored • WebRTC powered
-                    </p>
-
-                    <p className={styles.valueLine}>
-                        Secure peer-to-peer video calls — your media never
-                        touches our servers.
-                    </p>
+                <div className={styles.photoFrame}>
+                    {/* Annushka Ahuja, Pexels: https://www.pexels.com/photo/8055484/ */}
+                    <img
+                        src="/meetme-video-call.jpg"
+                        alt="A woman talking with someone on a laptop video call"
+                        width="1400"
+                        height="933"
+                        fetchPriority="high"
+                    />
                 </div>
-
-                <div>
-                    <img src="/mobile.png" alt="MeetMe preview" />
-                </div>
-            </div>
+            </main>
         </div>
     );
 }

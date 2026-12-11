@@ -1,70 +1,38 @@
-# Getting Started with Create React App
+# MeetMe
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+MeetMe uses React and Vite for the browser app, Express and MongoDB for accounts and meeting history, and Socket.IO with WebRTC for calls.
 
-## Available Scripts
+## Local development
 
-In the project directory, you can run:
+Use Node.js 22.12 or a newer supported LTS release. Set `MONGO_URI` in `backend/.env` or the environment.
 
-### `npm start`
+```sh
+npm ci --prefix backend
+npm ci --prefix frontend
+npm run dev --prefix backend
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+In another terminal, run `npm start --prefix frontend` and open `http://localhost:3000`. Vite proxies the API and Socket.IO to `REACT_APP_BACKEND_URL` in `frontend/.env` when set, or to `http://127.0.0.1:8000` by default. `MEETME_DEV_BACKEND` overrides both. The browser always talks to the origin serving MeetMe.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Run `npm test --prefix frontend` for the frontend tests.
 
-### `npm test`
+## Production
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Build the browser app and run the Express service from the same checkout.
 
-### `npm run build`
+```sh
+npm ci --prefix frontend --include=dev
+npm run build --prefix frontend
+npm ci --prefix backend --omit=dev
+npm run prod --prefix backend
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Set `MONGO_URI`, `NODE_ENV=production`, and `PUBLIC_ORIGIN` to the actual HTTPS address serving the app. The hosting service can set `PORT`. Route HTTP and WebSocket traffic to this service. Use `/api/health` as its health check. Set `TRUST_PROXY_HOPS` only when a trusted reverse proxy adds the visitor address and its hop count is known. Keep one signaling instance for shared room admission and chat.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+For calls across restrictive or separate networks, configure a TURN service that supports time-limited shared-secret credentials. Set `TURN_URLS` to its comma-separated relay URLs, such as `turn:turn.example.com:3478?transport=udp,turns:turn.example.com:5349?transport=tcp`, and `TURN_SHARED_SECRET` to the relay’s shared secret. MeetMe issues temporary browser credentials after room admission.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Meeting access
 
-### `npm run eject`
+The person who starts a room is its host. Guests request admission from the host. Signed-in participants see a history entry after admission, and reconnecting to the same call preserves the entry. Previously shared eight-character invite URLs redirect to the current route. For a legacy room, MeetMe uses the earliest recorded account as the host when available. If the room has no recorded account, the first visitor becomes its host.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+After upgrading, sign in again to obtain a new session. Existing accounts and meeting history carry over.

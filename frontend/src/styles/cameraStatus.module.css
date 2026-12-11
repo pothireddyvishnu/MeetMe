@@ -1,0 +1,21 @@
+.gradientText {
+    display: inline-block;
+    color: #e5c5ff;
+    font-weight: 700;
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .gradientText {
+        background-image: linear-gradient(110deg, #f1c2ff, #c0c9ff 55%, #95e9e2);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+}
+
+@media (forced-colors: active) {
+    .gradientText {
+        background-image: none;
+        color: CanvasText;
+    }
+}

@@ -1,16 +1,14 @@
 import { Router } from "express";
-import {
-    addToHistory,
-    getUserHistory,
-    login,
-    register,
-} from "../controllers/user.controller.js";
+import { userController } from "../controllers/user.controller.js";
 
-const router = Router();
-
-router.route("/login").post(login);
-router.route("/register").post(register);
-router.route("/add_to_activity").post(addToHistory);
-router.route("/get_all_activity").get(getUserHistory);
-
-export default router;
+export function userRoutes(cookies, address) {
+    const router = Router();
+    const { login, register, session, updateProfile, logout, getUserHistory } = userController(cookies, address);
+    router.post("/login", login);
+    router.post("/register", register);
+    router.get("/session", session);
+    router.patch("/profile", updateProfile);
+    router.post("/logout", logout);
+    router.get("/get_all_activity", getUserHistory);
+    return router;
+}

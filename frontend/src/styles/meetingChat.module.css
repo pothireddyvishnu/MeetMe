@@ -1,0 +1,194 @@
+.panel {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px 0 0 18px;
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 17px;
+    letter-spacing: -0.035em;
+}
+
+.headerActions,
+.inputRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.close,
+.send {
+    display: grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.close:hover {
+    background: var(--hover);
+}
+
+.close svg,
+.send svg {
+    font-size: 20px;
+}
+
+.log {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px 12px;
+    background: var(--canvas);
+}
+
+.messages {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.message {
+    display: grid;
+    gap: 4px;
+    justify-self: start;
+    max-width: 88%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.message span {
+    padding-inline: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.message p {
+    margin: 0;
+    padding: 9px 11px;
+    border: 1px solid var(--line);
+    border-radius: 4px 12px 12px 12px;
+    background: var(--surface);
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+}
+
+.message[data-own="true"] {
+    justify-self: end;
+}
+
+.message[data-own="true"] span {
+    text-align: right;
+}
+
+.message[data-own="true"] p {
+    border-radius: 12px 4px 12px 12px;
+    background: var(--accent-soft);
+}
+
+.empty {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 8px;
+    min-height: 100%;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.empty svg {
+    color: var(--accent);
+}
+
+.composer {
+    padding: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.inputRow input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid var(--field-line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+}
+
+.inputRow input::placeholder {
+    color: var(--muted);
+}
+
+.send {
+    border-color: transparent;
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.send:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+.send:disabled {
+    background: var(--hover);
+    color: var(--muted);
+    cursor: default;
+}
+
+.panel :is(button, input):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.error {
+    margin: 0 0 8px;
+    color: var(--error);
+    font-size: 13px;
+}
+
+@media (max-width: 720px) {
+    .panel {
+        position: absolute;
+        inset: 8px 8px var(--controls-space) auto;
+        width: min(360px, calc(100% - 16px));
+        border-radius: 16px;
+        box-shadow: 0 14px 40px #0005;
+        z-index: 15;
+    }
+}

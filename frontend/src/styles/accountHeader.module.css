@@ -1,0 +1,153 @@
+.header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.navBar {
+    max-width: 1280px;
+    min-height: 76px;
+    margin: 0 auto;
+    padding: 12px clamp(16px, 5vw, 64px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand,
+.navActions,
+.navLink,
+.guest,
+.register,
+.logout {
+    display: inline-flex;
+    align-items: center;
+}
+
+.brand {
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.05em;
+}
+
+.navActions {
+    gap: 8px;
+}
+
+.menuToggle {
+    display: none;
+}
+
+.navLink,
+.guest,
+.register,
+.logout,
+.menuToggle {
+    min-height: 44px;
+    gap: 7px;
+    padding: 0 12px;
+    border-radius: 9px;
+    color: var(--ink);
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navLink[aria-current="page"],
+.navLink:hover,
+.guest:hover,
+.register:hover,
+.logout:hover,
+.menuToggle:hover {
+    background: var(--hover);
+}
+
+.navLink[aria-current="page"] {
+    color: var(--accent);
+}
+
+.guest {
+    border: 0;
+    cursor: pointer;
+}
+
+.register {
+    border: 1px solid var(--line);
+    color: var(--accent);
+}
+
+.logout,
+.menuToggle {
+    border: 1px solid var(--line);
+    cursor: pointer;
+}
+
+.navActions svg {
+    flex: none;
+    font-size: 19px;
+}
+
+.brand:focus-visible,
+.navLink:focus-visible,
+.guest:focus-visible,
+.register:focus-visible,
+.logout:focus-visible,
+.menuToggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+    .navBar {
+        min-height: 66px;
+    }
+
+    .accountMenu {
+        position: relative;
+    }
+
+    .menuToggle {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .menuToggle svg {
+        font-size: 20px;
+    }
+
+    .navActions {
+        display: none;
+        position: absolute;
+        z-index: 2;
+        top: calc(100% + 8px);
+        right: 0;
+        width: 176px;
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        box-shadow: 0 14px 36px var(--shadow);
+    }
+
+    .navActions[data-open="true"] {
+        display: grid;
+        gap: 2px;
+    }
+
+    .logout {
+        text-align: left;
+        border-color: transparent;
+    }
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}

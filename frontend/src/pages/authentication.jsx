@@ -1,182 +1,144 @@
-// Code snippet copied from : https://github.com/mui/material-ui/blob/v5.15.2/docs/data/material/getting-started/templates/sign-in-side/SignInSide.js and modified the code according to me
-
-import * as React from "react";
-import { CssBaseline, TextField, Box, Snackbar } from "@mui/material";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
+import { useContext, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import ArrowBackRounded from "@mui/icons-material/ArrowBackRounded";
+import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
+import BrandLink from "../components/BrandLink";
+import VisibilityRounded from "@mui/icons-material/VisibilityRounded";
+import VisibilityOffRounded from "@mui/icons-material/VisibilityOffRounded";
+import ThemeToggle from "../components/ThemeToggle";
 import { AuthContext } from "../contexts/AuthContext";
 import styles from "../styles/authentication.module.css";
-import MuiAlert from "@mui/material/Alert";
-
-const defaultTheme = createTheme({
-    palette: {
-        primary: {
-            main: "#4f46e5",
-        },
-    },
-});
 
 export default function Authenticate() {
-    const [username, setUsername] = React.useState("");
-    const [password, setPassword] = React.useState("");
-    const [name, setName] = React.useState("");
-    const [error, setError] = React.useState("");
-    const [message, setMessage] = React.useState("");
+    const { state } = useLocation();
+    const { handleRegister, handleLogin } = useContext(AuthContext);
+    const [registering, setRegistering] = useState(Boolean(state?.register));
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const [name, setName] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const [error, setError] = useState(
+        state?.sessionExpired ? "Your session expired. Please sign in again." : ""
+    );
+    const [message, setMessage] = useState("");
 
-    const [formState, setFormState] = React.useState(0);
-    const [open, setOpen] = React.useState(false);
+    function switchForm(nextRegistering) {
+        if (nextRegistering === registering) return;
 
-    const { handleRegister, handleLogin } = React.useContext(AuthContext);
-
-    const switchForm = (state) => {
-        setFormState(state);
+        setRegistering(nextRegistering);
+        setName("");
+        setUsername("");
+        setPassword("");
+        setShowPassword(false);
         setError("");
-    };
+        setMessage("");
+    }
 
-    let handleAuth = async () => {
-        if (formState === 0 && (!username.trim() || !password.trim())) {
-            setError("Username and password are required");
+    async function handleAuth(event) {
+        event.preventDefault();
+        if (submitting) return;
+
+        setError("");
+        setMessage("");
+        if (!username.trim() || !password.trim() || (registering && !name.trim())) {
+            setError("Fill in all fields to continue.");
             return;
         }
 
-        if (
-            formState === 1 &&
-            (!name.trim() || !username.trim() || !password.trim())
-        ) {
-            setError("Full name, Username and Password are required");
-            return;
-        }
+        setSubmitting(true);
         try {
-            if (formState === 0) {
+            if (!registering) {
                 await handleLogin(username, password);
-                setMessage("Login successful");
-                setOpen(true);
+                return;
             }
-            if (formState === 1) {
-                let result = await handleRegister(name, username, password);
-                console.log(result);
-                setUsername("");
-                setMessage(result);
-                setOpen(true);
-                setError("");
-                setFormState(0);
-                setPassword("");
+
+            const result = await handleRegister(name, username, password);
+            if (!result) {
+                setError("Couldn’t create your account. Please try again.");
+                return;
             }
-        } catch (err) {
-            let message = err.response.data.message;
-            setError(message);
+            setRegistering(false);
+            setName("");
+            setPassword("");
+            setShowPassword(false);
+            setMessage("Account created. Sign in to continue.");
+        } catch (requestError) {
+            setError((requestError.status && requestError.message) || "Couldn’t connect. Please try again.");
+        } finally {
+            setSubmitting(false);
         }
-    };
+    }
 
     return (
-        <ThemeProvider theme={defaultTheme}>
-            <div className={styles.authContainer}>
-                <CssBaseline />
-                <div className={`${styles.logoSide} ${styles.authLeft}`}>
-                    <img src="/login.png" alt="" />
+        <div className={styles.page}>
+            <header className={styles.header}>
+                <div className={styles.headerInner}>
+                    <BrandLink className={styles.brand} />
+                    <div className={styles.headerActions}>
+                        <ThemeToggle />
+                        <Link to="/" className={styles.back} aria-label="Back to MeetMe">
+                            <ArrowBackRounded /> Back
+                        </Link>
+                    </div>
                 </div>
+            </header>
 
-                <div className={`${styles.authSide} ${styles.authRight}`}>
-                    <Box className={styles.authForm}>
-                        <div className={styles.authAvatar}>
-                            <img src="/auth.png" alt="user avatar" />
+            <main className={styles.main}>
+                <section className={styles.card} aria-labelledby="auth-heading">
+                    <div className={styles.toggle} role="group" aria-label="Account action">
+                        <button type="button" aria-pressed={!registering} disabled={submitting} onClick={() => switchForm(false)}>
+                            Sign in
+                        </button>
+                        <button type="button" aria-pressed={registering} disabled={submitting} onClick={() => switchForm(true)}>
+                            Register
+                        </button>
+                    </div>
+
+                    <h1 id="auth-heading">{registering ? "Create your account" : "Welcome back"}</h1>
+                    <p className={styles.subtitle}>
+                        {registering
+                            ? "Create a MeetMe account to start rooms and keep your meeting history."
+                            : "Sign in to start a meeting or rejoin a room from your history."}
+                    </p>
+
+                    {error && <p className={styles.error} role="alert">{error}</p>}
+                    {message && <p className={styles.message} role="status">{message}</p>}
+
+                    <form className={styles.form} onSubmit={handleAuth}>
+                        {registering && (
+                            <label>
+                                Full name
+                                <input name="name" autoComplete="name" required value={name}
+                                    onChange={(event) => setName(event.target.value)} />
+                            </label>
+                        )}
+                        <label>
+                            Username
+                            <input name="username" autoComplete="username" autoCapitalize="none" spellCheck={false}
+                                required value={username} onChange={(event) => setUsername(event.target.value)} />
+                        </label>
+                        <div className={styles.passwordField}>
+                            <label htmlFor="auth-password">Password</label>
+                            <div className={styles.passwordInput}>
+                                <input id="auth-password" name="password" type={showPassword ? "text" : "password"}
+                                    autoComplete={registering ? "new-password" : "current-password"}
+                                    required value={password} onChange={(event) => setPassword(event.target.value)} />
+                                <button type="button" aria-label={showPassword ? "Hide password" : "Show password"}
+                                    onClick={() => setShowPassword((visible) => !visible)}>
+                                    {showPassword ? <VisibilityOffRounded /> : <VisibilityRounded />}
+                                </button>
+                            </div>
                         </div>
-
-                        <div className={styles.authToggle}>
-                            <button
-                                className={`${styles.authToggleBtn} ${
-                                    formState === 0 ? `${styles.active}` : ""
-                                }`}
-                                onClick={() => switchForm(0)}
-                            >
-                                Sign In
-                            </button>
-                            <button
-                                className={`${styles.authToggleBtn} ${
-                                    formState === 1 ? `${styles.active}` : ""
-                                }`}
-                                onClick={() => switchForm(1)}
-                            >
-                                Sign Up
-                            </button>
-                        </div>
-                        <Box
-                            className={styles.authTabs}
-                            component="form"
-                            noValidate
-                            sx={{ mt: 1 }}
-                        >
-                            {formState === 1 ? (
-                                <TextField
-                                    margin="normal"
-                                    required
-                                    fullWidth
-                                    id="fullName"
-                                    label="Full Name"
-                                    name="fullname"
-                                    autoComplete="username"
-                                    value={name}
-                                    onChange={(e) => setName(e.target.value)}
-                                />
-                            ) : (
-                                <></>
-                            )}
-
-                            <TextField
-                                margin="normal"
-                                required
-                                fullWidth
-                                id="username"
-                                label="Username"
-                                name="username"
-                                autoComplete="username"
-                                value={username}
-                                onChange={(e) => setUsername(e.target.value)}
-                            />
-                            <TextField
-                                margin="normal"
-                                required
-                                fullWidth
-                                name="password"
-                                label="Password"
-                                type="password"
-                                id="password"
-                                value={password}
-                                autoComplete="current-password"
-                                onChange={(e) => setPassword(e.target.value)}
-                            />
-                            <p className={styles.authError}>{error}</p>
-                            <button
-                                type="button"
-                                className={styles.authSubmitBtn}
-                                onClick={handleAuth}
-                            >
-                                {formState === 0 ? "Sign In" : "Sign Up"}
-                            </button>
-                        </Box>
-                    </Box>
-                </div>
-            </div>
-
-            <Snackbar
-                open={open}
-                autoHideDuration={4000}
-                message={message}
-                onClose={() => setOpen(false)}
-                anchorOrigin={{
-                    vertical: "bottom",
-                    horizontal: "center",
-                }}
-            >
-                <MuiAlert
-                    onClose={() => setOpen(false)}
-                    severity="success"
-                    elevation={6}
-                    variant="filled"
-                    sx={{ fontWeight: 500 }}
-                >
-                    {message}
-                </MuiAlert>
-            </Snackbar>
-        </ThemeProvider>
+                        <button type="submit" className={styles.submit} disabled={submitting}>
+                            {submitting
+                                ? (registering ? "Creating account…" : "Signing in…")
+                                : (registering ? "Create account" : "Sign in")}
+                            <ArrowForwardRounded />
+                        </button>
+                    </form>
+                </section>
+            </main>
+        </div>
     );
 }

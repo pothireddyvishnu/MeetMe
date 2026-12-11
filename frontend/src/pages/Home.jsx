@@ -1,96 +1,97 @@
-import React, { useContext, useState } from "react";
-import withAuth from "../utils/withAuth";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "../styles/home.module.css";
-import IconButton from "@mui/material/IconButton";
-import RestoreIcon from "@mui/icons-material/Restore";
-import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
-import { AuthContext } from "../contexts/AuthContext";
+import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
+import TagRounded from "@mui/icons-material/TagRounded";
+import VideoCallRounded from "@mui/icons-material/VideoCallRounded";
+import AccountHeader from "../components/AccountHeader";
+import { isMeetingCode, meetingPath, newMeetingPath } from "../utils/meetingRoutes";
 
-function HomeComponent() {
-    let navigate = useNavigate();
+export default function HomeComponent() {
+    const navigate = useNavigate();
     const [meetingCode, setMeetingCode] = useState("");
+    const [meetingError, setMeetingError] = useState("");
 
-    const { addToUserHistory } = useContext(AuthContext);
+    const [creating, setCreating] = useState(false);
 
-    const generateRandomRoom = () => {
-        return Math.random().toString(36).substring(2, 10);
+    async function startMeeting() {
+        setMeetingError("");
+        setCreating(true);
+        try {
+            navigate(await newMeetingPath());
+        } catch (error) {
+            setMeetingError(error.status ? error.message : "Could not start the meeting. Please try again.");
+            setCreating(false);
+        }
+    }
+
+    const joinMeeting = (event) => {
+        event.preventDefault();
+        const room = meetingCode.trim();
+        if (!isMeetingCode(room)) {
+            setMeetingError("Enter a meeting ID of 8 to 64 characters using only letters or numbers.");
+            return;
+        }
+        navigate(meetingPath(room));
     };
 
-    const handleRandomRoom = async () => {
-        const room = generateRandomRoom();
-        await addToUserHistory(room);
-        navigate(`/${room}`);
-    };
-
-    let handleJoinVideoCall = async () => {
-        await addToUserHistory(meetingCode);
-        navigate(`/${meetingCode}`);
-    };
     return (
-        <>
-            <div className={styles.navBar}>
-                <div className={styles.navLeft}>
-                    <h2 className={styles.logo}>MeetMe</h2>
-                </div>
-                <div className={styles.navRight}>
-                    <IconButton
-                        onClick={() => {
-                            navigate("/history");
-                        }}
-                    >
-                        <RestoreIcon />
-                        <span style={{ fontSize: "1.2rem" }}>History</span>
-                    </IconButton>
-                    <Button
-                        onClick={() => {
-                            localStorage.removeItem("token");
-                            navigate("/auth");
-                        }}
-                    >
-                        Logout
-                    </Button>
-                </div>
-            </div>
-            <div className={styles.meetContainer}>
-                <div className={styles.leftPanel}>
-                    <div>
-                        <h1>Join a meeting</h1>
-                        <p className={styles.subtitle}>
-                            Enter a meeting code to start or join instantly
-                        </p>
-                        <div className={styles.inputBlock}>
-                            <TextField
-                                onChange={(e) => setMeetingCode(e.target.value)}
-                                label="Meeting Code"
-                                variant="outlined"
-                                fullWidth
-                            />
-                        </div>
-                        <div className={styles.actionRow}>
-                            <button
-                                onClick={handleJoinVideoCall}
-                                className={`${styles.actionBtn} ${styles.primary}`}
-                            >
-                                Join
-                            </button>
+        <div className={styles.page}>
+            <AccountHeader />
 
-                            <button
-                                onClick={handleRandomRoom}
-                                className={`${styles.actionBtn}  ${styles.secondary}`}
-                            >
-                                Random Room
-                            </button>
-                        </div>
+            <main className={styles.meetContainer}>
+                <section className={styles.content} aria-labelledby="meeting-heading">
+                    <h1 id="meeting-heading">Meet face to face<span>.</span></h1>
+                    <p className={styles.subtitle}>
+                        Join with a meeting code or start a new room and invite someone.
+                    </p>
+
+                    <div className={styles.meetingCard}>
+                        <form onSubmit={joinMeeting}>
+                            <label htmlFor="meeting-code">Meeting code</label>
+                            <div className={styles.joinRow}>
+                                <div className={styles.inputShell}>
+                                    <TagRounded />
+                                    <input
+                                        id="meeting-code"
+                                        value={meetingCode}
+                                        onChange={(event) => setMeetingCode(event.target.value)}
+                                        placeholder="e.g. a1b2c3d4"
+                                        autoComplete="off"
+                                        maxLength={64}
+                                        autoCapitalize="none"
+                                        spellCheck={false}
+                                    />
+                                </div>
+                                <button
+                                    type="submit"
+                                    className={styles.join}
+                                    disabled={!meetingCode.trim()}
+                                >
+                                    Join <ArrowForwardRounded />
+                                </button>
+                            </div>
+                        </form>
+
+                        <div className={styles.divider}>or</div>
+
+                        <button
+                            type="button"
+                            className={styles.newMeeting}
+                            onClick={startMeeting}
+                            disabled={creating}
+                        >
+                            <VideoCallRounded /> Start a new meeting
+                        </button>
+                        {meetingError && <p className={styles.error} role="alert">{meetingError}</p>}
+                    </div>
+                </section>
+                <div className={styles.illustration} aria-hidden="true">
+                    <div className={styles.artFrame}>
+                        <img src="/logo3.png" alt="" width="935" height="757" />
                     </div>
                 </div>
-                <div className={styles.rightPanel}>
-                    <img src="/logo3.png" alt="" />
-                </div>
-            </div>
-        </>
+            </main>
+        </div>
     );
 }
-
-export default withAuth(HomeComponent);

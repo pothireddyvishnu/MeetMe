@@ -1,0 +1,207 @@
+.page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--canvas);
+    color: var(--ink);
+}
+
+.page * {
+    box-sizing: border-box;
+}
+
+.main {
+    max-width: 920px;
+    margin: auto;
+    padding: clamp(36px, 7vw, 88px) clamp(16px, 5vw, 48px);
+}
+
+.main h1 {
+    margin: 0 0 clamp(24px, 4vw, 40px);
+    font-size: clamp(40px, 7vw, 76px);
+    line-height: 1;
+    letter-spacing: -0.07em;
+}
+
+.main h1 span {
+    color: var(--accent);
+}
+
+.profile {
+    --profile-padding: clamp(16px, 4vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 14px 36px var(--shadow);
+}
+
+.profileHeader {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: var(--profile-padding);
+}
+
+.profileIcon {
+    display: grid;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.profileHeader h2 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: -0.025em;
+}
+
+.profileHeader p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    border-top: 1px solid var(--line);
+}
+
+.field {
+    padding: var(--profile-padding);
+}
+
+.field + .field {
+    border-inline-start: 1px solid var(--line);
+}
+
+.field dt {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.field dd {
+    margin: 6px 0 0;
+    font-weight: 650;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.nameValue,
+.nameActions {
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.nameValue {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.nameActions {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.nameForm {
+    display: grid;
+    gap: 10px;
+}
+
+.nameForm input,
+.nameValue button,
+.nameActions button {
+    min-height: 44px;
+    padding-inline: 12px;
+    border: 1px solid var(--field-line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+}
+
+.nameForm input {
+    width: 100%;
+    min-width: 0;
+}
+
+.nameValue button,
+.nameActions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.nameValue button svg {
+    font-size: 17px;
+}
+
+.nameValue button:hover,
+.nameActions button:hover:not(:disabled) {
+    background: var(--hover);
+}
+
+.nameActions button[type="submit"] {
+    border-color: transparent;
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.nameActions button[type="submit"]:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+.nameActions button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.nameForm input:focus-visible,
+.nameValue button:focus-visible,
+.nameActions button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.error,
+.notice {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 550;
+}
+
+.error {
+    color: var(--error);
+}
+
+.notice {
+    margin-top: 8px;
+    color: var(--success);
+}
+
+@media (min-width: 541px) {
+    .field + .field dd {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 540px) {
+    .details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .field + .field {
+        border-inline-start: 0;
+        border-top: 1px solid var(--line);
+    }
+}

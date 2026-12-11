@@ -1,84 +1,76 @@
-import axios from "axios";
-import { createContext } from "react";
-import { useContext, useState } from "react";
+import { createContext, useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import httpStatus from "http-status-codes";
-import server from "../environment";
+import { apiRequest } from "../utils/api";
 
 export const AuthContext = createContext(null);
 
-const client = axios.create({
-    baseURL: `${server}/api/v1/users`,
-});
+export function AuthProvider({ children }) {
+    const [user, setUser] = useState(null);
+    const [sessionStatus, setSessionStatus] = useState("loading");
+    const [sessionCheck, setSessionCheck] = useState(0);
+    const navigate = useNavigate();
 
-export const AuthProvider = ({ children }) => {
-    const authContext = useContext(AuthContext);
-    const [userData, setUserData] = useState(authContext);
-    const handleRegister = async (name, username, password) => {
+    useEffect(() => {
+        // Sessions from older releases were stored in the browser. The server now uses cookie sessions.
+        try { localStorage.removeItem("token"); } catch {}
+        let active = true;
+        const controller = new AbortController();
+        apiRequest("/users/session", { signal: controller.signal })
+            .then((data) => {
+                if (!active) return;
+                setUser(data.user);
+                setSessionStatus("ready");
+            })
+            .catch(() => { if (active) setSessionStatus("offline"); });
+        return () => {
+            active = false;
+            controller.abort();
+        };
+    }, [sessionCheck]);
+
+    function retrySession() {
+        setSessionStatus("loading");
+        setSessionCheck((previous) => previous + 1);
+    }
+
+    function handleRegister(name, username, password) {
+        return apiRequest("/users/register", { method: "POST", body: { name, username, password } });
+    }
+
+    async function handleLogin(username, password) {
+        const data = await apiRequest("/users/login", { method: "POST", body: { username, password } });
+        setUser(data.user);
+    }
+
+    async function updateName(name) {
+        const username = user?.username;
         try {
-            let request = await client.post("/register", {
-                name: name,
-                username: username,
-                password: password,
-            });
-            if (request.status === httpStatus.CREATED) {
-                return request.data.message;
-            }
-        } catch (err) {
-            throw err;
+            const data = await apiRequest("/users/profile", { method: "PATCH", body: { name } });
+            setUser((current) => current?.username === username ? data.user : current);
+        } catch (error) {
+            if (error.status === 401) setUser((current) => current?.username === username ? null : current);
+            throw error;
         }
-    };
+    }
 
-    const router = useNavigate();
+    async function logout() {
+        await apiRequest("/users/logout", { method: "POST" });
+        setUser(null);
+        navigate("/auth", { replace: true });
+    }
 
-    const handleLogin = async (username, password) => {
+    const getHistoryOfUser = useCallback(async () => {
         try {
-            let request = await client.post("/login", {
-                username: username,
-                password: password,
-            });
-            if (request.status === httpStatus.OK) {
-                localStorage.setItem("token", request.data.token);
-                router("/home");
-            }
-        } catch (err) {
-            throw err;
+            return await apiRequest("/users/get_all_activity");
+        } catch (error) {
+            if (error.status === 401) setUser(null);
+            throw error;
         }
-    };
+    }, []);
 
-    const getHistoryOfUser = async () => {
-        try {
-            let request = await client.get("/get_all_activity", {
-                params: {
-                    token: localStorage.getItem("token"),
-                },
-            });
-            return request.data;
-        } catch (err) {
-            throw err;
-        }
-    };
-
-    const addToUserHistory = async (meetingCode) => {
-        try {
-            let request = await client.post("/add_to_activity", {
-                token: localStorage.getItem("token"),
-                meeting_code: meetingCode,
-            });
-            return request.data;
-        } catch (e) {
-            throw e;
-        }
-    };
-
-    const data = {
-        userData,
-        setUserData,
-        addToUserHistory,
-        getHistoryOfUser,
-        handleRegister,
-        handleLogin,
-    };
-
-    return <AuthContext.Provider value={data}>{children}</AuthContext.Provider>;
-};
+    return (
+        <AuthContext.Provider value={{ user, sessionStatus, retrySession, handleRegister, handleLogin, updateName, logout, getHistoryOfUser }}>
+            {children}
+        </AuthContext.Provider>
+    );
+}

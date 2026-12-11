@@ -1,137 +1,244 @@
-.authContainer {
-    display: flex;
+.page {
     min-height: 100vh;
-}
-
-/* =============== LEFT SIDE =============== */
-.logoSide {
-    width: 50%;
-}
-
-.authLeft {
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4rem;
-}
-
-.authLeft img {
-    width: 100%;
-    max-width: 420px;
-    object-fit: contain;
-    border-radius: 20px;
-    border: none;
-}
-
-/* =============== RIGHT SIDE =============== */
-.authSide {
-    width: 50%;
-}
-
-.authRight {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 6rem;
-    height: 100vh;
-}
-
-.authForm {
-    width: 100%;
-    max-width: 480px;
-}
-
-.authForm form {
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
+    background: var(--canvas);
+    color: var(--ink);
 }
 
-.authAvatar {
-    --size: 96px;
-    width: var(--size);
-    height: var(--size);
-    margin: 0 auto 1.5rem;
-    border-radius: 50%;
-    background: #eef2ff;
+.page * {
+    box-sizing: border-box;
+}
+
+.header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.headerInner {
+    max-width: 1280px;
+    min-height: 76px;
+    margin: auto;
+    padding: 12px clamp(16px, 5vw, 64px);
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand,
+.back,
+.submit {
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    overflow: hidden;
+    gap: 8px;
+    text-decoration: none;
 }
 
-.authAvatar img {
-    width: calc(var(--size) - 6px);
-    height: calc(var(--size) - 6px);
-    object-fit: cover;
-    border-radius: 50%;
+.brand {
+    color: var(--ink);
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.05em;
 }
 
-.authToggle {
-    display: flex;
-    background: #eef2ff;
+.back {
+    min-height: 44px;
+    padding-inline: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.back:hover {
+    background: var(--hover);
+}
+
+.back svg,
+.submit svg,
+.passwordInput svg {
+    font-size: 19px;
+}
+
+.main {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: clamp(24px, 6vw, 72px) 16px;
+    background: radial-gradient(ellipse at top, var(--accent-soft) 0%, transparent 65%);
+}
+
+.card {
+    width: min(100%, 480px);
+    padding: clamp(20px, 5vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: 0 20px 54px var(--shadow);
+}
+
+.toggle {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin-bottom: 26px;
+    padding: 4px;
     border-radius: 12px;
-    padding: 6px;
-    gap: 6px;
-    margin-bottom: 2rem;
+    background: var(--accent-soft);
 }
 
-.authToggleBtn {
-    flex: 1;
-    border: none;
+.toggle button,
+.submit {
+    min-height: 44px;
+    border: 0;
+    border-radius: 9px;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.toggle button {
     background: transparent;
-    padding: 0.7rem 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-    border-radius: 8px;
-    cursor: pointer;
-    color: #374151;
-    transition: all 200ms ease;
+    color: var(--muted);
 }
 
-.authToggleBtn:hover {
-    background: rgba(79, 70, 229, 0.08);
+.toggle button[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 2px 6px var(--shadow);
 }
 
-.authToggleBtn.active {
-    background: #4f46e5;
-    color: white;
-    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
+.card h1 {
+    margin: 0;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.055em;
 }
 
-.authTabs {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
+.subtitle {
+    margin: 12px 0 24px;
+    color: var(--muted);
+    line-height: 1.55;
 }
 
-.authTabs button {
-    flex: 1;
-    padding: 0.7rem 0;
-    font-weight: 600;
+.form,
+.form label,
+.passwordField {
+    display: grid;
+    gap: 8px;
 }
 
-.authSubmitBtn {
+.form {
+    gap: 16px;
+}
+
+.form label {
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.form input {
     width: 100%;
-    padding: 0.95rem 0;
-    border-radius: 16px;
-    border: none;
-    background-color: #4f46e5;
-    color: #ffffff;
-    font-size: 1rem;
+    min-width: 0;
+    min-height: 48px;
+    padding: 9px 12px;
+    border: 1px solid var(--field-line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.passwordInput {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    border: 1px solid var(--field-line);
+    border-radius: 10px;
+}
+
+.passwordInput input {
+    border: 0;
+    min-height: 46px;
+}
+
+.passwordInput button {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35),
-        0 0 0 6px rgba(79, 70, 229, 0.1);
 }
 
-.authSubmitBtn:hover {
-    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.4),
-        0 0 0 6px rgba(79, 70, 229, 0.14);
+.passwordInput button:hover {
+    background: var(--hover);
 }
 
-.authError {
-    color: #dc2626;
-    font-size: 1rem;
-    font-weight: 600;
-    margin-top: 0.5rem;
+.page :is(a, button, input):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.passwordInput:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.passwordInput input:focus-visible {
+    outline: 0;
+}
+
+.submit {
+    min-height: 50px;
+    margin-top: 4px;
+    padding-inline: 12px;
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.submit:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+.form button:disabled,
+.toggle button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.error,
+.message {
+    margin: 0 0 16px;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.error {
+    background: var(--error-bg);
+    color: var(--error);
+}
+
+.message {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
